@@ -487,27 +487,55 @@ function renderMarkdown(md) {
   const lines = (md || "").split("\n");
   let html = "";
   let inList = false;
+  let inTable = false;
+  let tableHeaderDone = false;
+  const closeBlocks = () => {
+    if (inList) { html += "</ul>"; inList = false; }
+    if (inTable) { html += "</tbody></table></div>"; inTable = false; tableHeaderDone = false; }
+  };
+
   for (const raw of lines) {
     const line = raw.trim();
     if (!line) {
-      if (inList) { html += "</ul>"; inList = false; }
+      closeBlocks();
       continue;
     }
-    if (line.startsWith("#### ")) {
+    if (/^---+$/.test(line)) {
+      closeBlocks();
+      html += `<hr style="border:none;border-top:1px solid #243452;margin:8px 0"/>`;
+    } else if (line.startsWith("|") && line.endsWith("|")) {
       if (inList) { html += "</ul>"; inList = false; }
+      const cells = line.slice(1, -1).split("|").map((c) => c.trim());
+      if (cells.every((c) => /^:?-+:?$/.test(c))) continue;
+      if (!inTable) {
+        html += `<div class="table-wrap"><table style="margin:6px 0"><thead><tr>${cells.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>`;
+        inTable = true;
+        tableHeaderDone = true;
+      } else {
+        html += `<tr>${cells.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`;
+      }
+    } else if (line.startsWith("#### ")) {
+      closeBlocks();
       html += `<h4>${inline(line.slice(5))}</h4>`;
     } else if (line.startsWith("### ")) {
-      if (inList) { html += "</ul>"; inList = false; }
+      closeBlocks();
       html += `<h3>${inline(line.slice(4))}</h3>`;
-    } else if (line.startsWith("- ")) {
+    } else if (line.startsWith("## ")) {
+      closeBlocks();
+      html += `<h3 style="font-size:14.5px">${inline(line.slice(3))}</h3>`;
+    } else if (line.startsWith("# ")) {
+      closeBlocks();
+      html += `<h3 style="font-size:15.5px">${inline(line.slice(2))}</h3>`;
+    } else if (line.startsWith("- ") || line.startsWith("* ")) {
+      if (inTable) { html += "</tbody></table></div>"; inTable = false; tableHeaderDone = false; }
       if (!inList) { html += "<ul>"; inList = true; }
       html += `<li>${inline(line.slice(2))}</li>`;
     } else {
-      if (inList) { html += "</ul>"; inList = false; }
+      closeBlocks();
       html += `<p style="margin:4px 0">${inline(line)}</p>`;
     }
   }
-  if (inList) html += "</ul>";
+  closeBlocks();
   return html;
 }
 
