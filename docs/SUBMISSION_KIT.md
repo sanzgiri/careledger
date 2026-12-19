@@ -2,7 +2,9 @@
 
 > **Event:** Google Cloud Agents for Impact Digital Hackathon (Phase III: Jan–Mar 2027)  
 > **Official Pillar:** Public Health (Child & Adolescent Health Equity / Trauma Prevention)  
-> **Project Name:** **CareLedger** — *Follow the Funds. Fix Foster Care.*
+> **Project Name:** **CareLedger** — *Follow the Funds. Fix Foster Care.*  
+> **Live Cloud Run URL:** https://careledger-102253373633.us-central1.run.app  
+> **Public GitHub Repo:** https://github.com/sanzgiri/careledger
 
 ---
 

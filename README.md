@@ -1,6 +1,7 @@
 # CareLedger — Follow the Funds. Fix Foster Care.
 
 > **Google Cloud Agents for Impact Digital Hackathon (Phase III: Jan–Mar 2027)**  
+> **Live Cloud Run Demo:** https://careledger-102253373633.us-central1.run.app  
 > **Pillar:** Public Health (Child & Adolescent Health Equity / Trauma Prevention)  
 > **Stack:** Google ADK v2 (`google-adk 2.17`) · Gemini (`gemini-3.5-flash-lite`) · BigQuery (GIS & Vector Search) · Cloud Run · Vertex AI Agent Engine
 
