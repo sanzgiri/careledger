@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareLedger — Follow the Funds. Fix Foster Care.</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">CL</div>
+      <div>
+        <h1>CareLedger</h1>
+        <p class="tagline">Follow the Funds. Fix Foster Care. &middot; Public Health / Child Welfare Pillar</p>
+      </div>
+    </div>
+    <div class="status-pills">
+      <span id="backend-pill" class="pill pill-info">Backend: loading...</span>
+      <span id="adk-pill" class="pill pill-accent">ADK v2 Swarm</span>
+    </div>
+  </header>
+
+  <section class="kpi-strip" id="kpi-strip">
+    <div class="kpi-card">
+      <span class="kpi-label">US Foster Care Pop (51 Jurisdictions)</span>
+      <strong class="kpi-value" id="kpi-pop">--</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Annual Federal + State Spend</span>
+      <strong class="kpi-value" id="kpi-spend">--</strong>
+    </div>
+    <div class="kpi-card highlight-amber">
+      <span class="kpi-label">Est. Unclaimed FFPSA Federal Match</span>
+      <strong class="kpi-value" id="kpi-unclaimed">--</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Youth Aging Out / Year</span>
+      <strong class="kpi-value" id="kpi-aging">--</strong>
+    </div>
+    <div class="kpi-card highlight-red">
+      <span class="kpi-label">States Under Federal Court Oversight</span>
+      <strong class="kpi-value" id="kpi-court">--</strong>
+    </div>
+  </section>
+
+  <nav class="preset-bar">
+    <span class="preset-label">Geographic Spotlight:</span>
+    <button class="preset-btn active" data-preset="PNW">PNW Spotlight (OR &middot; WA &middot; ID)</button>
+    <button class="preset-btn" data-preset="OR">Oregon (Wyatt B. Deep-Dive)</button>
+    <button class="preset-btn" data-preset="CA">California (#1 Volume)</button>
+    <button class="preset-btn" data-preset="TX">Texas (M.D. v. Abbott)</button>
+    <button class="preset-btn" data-preset="WV">West Virginia (#1 Per-Capita)</button>
+    <button class="preset-btn" data-preset="US">All 50 States + DC</button>
+  </nav>
+
+  <main class="layout">
+    <!-- Left Column: Interactive GIS Map + Benchmark Comparison -->
+    <section class="col-map">
+      <div class="card map-card">
+        <div class="card-header">
+          <div>
+            <h2>BigQuery GIS Funding-vs-Outcome Map</h2>
+            <p class="sub">Circle size = foster population &middot; Color = Dollar-to-Stability Gap (green &rarr; crimson) &middot; Click any state or county</p>
+          </div>
+          <select id="state-select" aria-label="Select State"></select>
+        </div>
+        <div id="gis-map"></div>
+        <div class="map-legend">
+          <span><i class="dot dot-low"></i> Lower Gap (&lt;55)</span>
+          <span><i class="dot dot-mid"></i> Elevated (55–68)</span>
+          <span><i class="dot dot-high"></i> Severe Gap (&gt;68)</span>
+          <span><i class="dot dot-county"></i> County GIS Hotspot (CDC SVI + SAMHSA)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>PNW vs. National Crisis Benchmarks</h2>
+          <span class="badge">USAspending + AFCARS</span>
+        </div>
+        <div class="table-wrap">
+          <table id="compare-table">
+            <thead>
+              <tr>
+                <th>State</th>
+                <th>Gap Score</th>
+                <th>Kids</th>
+                <th>Spend/Child</th>
+                <th>Congregate</th>
+                <th>Kinship</th>
+                <th>Unclaimed FFPSA</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>County GIS Hotspots (<span id="county-scope-label">PNW</span>)</h2>
+          <span class="badge">CDC SVI + SAMHSA</span>
+        </div>
+        <div id="county-list" class="county-grid"></div>
+      </div>
+
+      <details class="card provenance-card" id="provenance-drawer">
+        <summary class="provenance-summary">
+          <span><strong>BigQuery GIS / Vector Search SQL &amp; Data Provenance</strong> (<span id="prov-source-badge">Live USAspending + AFCARS</span>)</span>
+          <span class="badge">Inspect Queries</span>
+        </summary>
+        <div id="provenance-body" class="provenance-body"></div>
+      </details>
+    </section>
+
+    <!-- Right Column: Dual-Mode Workspace (Mode 1 Auditor/ROI + Mode 2 Fund-Braiding + ADK Chat) -->
+    <section class="col-workspace">
+      <div class="mode-tabs">
+        <button class="tab-btn active" data-tab="mode1">Mode 1: Macro Auditor &amp; FFPSA ROI</button>
+        <button class="tab-btn" data-tab="mode2">Mode 2: Micro Fund-Braiding Copilot</button>
+        <button class="tab-btn" data-tab="chat">ADK v2 Multi-Agent Swarm</button>
+      </div>
+
+      <!-- MODE 1 -->
+      <div class="tab-pane active" id="tab-mode1">
+        <div class="card" id="state-audit-card">
+          <div class="card-header">
+            <div>
+              <h2 id="audit-state-title">Oregon (OR)</h2>
+              <p class="sub" id="audit-state-sub">Loading audit metrics...</p>
+            </div>
+            <div class="gap-gauge" id="audit-gap-badge">--</div>
+          </div>
+          <div id="audit-alerts"></div>
+          <div class="mini-grid" id="audit-metrics"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>FFPSA Reallocation &amp; Federal-Match Simulator</h2>
+            <span class="badge">AFDC-Delinked 50% Match</span>
+          </div>
+          <div class="sim-controls">
+            <label>
+              Divert Congregate / Hotel Care Upstream: <strong id="shift-val">25%</strong>
+              <input type="range" id="shift-slider" min="5" max="60" step="5" value="25" />
+            </label>
+            <label>
+              Reinvestment Focus:
+              <select id="focus-select">
+                <option value="balanced">Balanced (FFPSA Prevention + Kinship)</option>
+                <option value="kinship">Kinship Navigator &amp; KinGAP Priority</option>
+                <option value="behavioral_health">Behavioral Health (MST / FFT / TF-CBT)</option>
+                <option value="substance_use">Substance-Use Recovery (MI + Healthy Families)</option>
+              </select>
+            </label>
+          </div>
+          <div class="roi-grid" id="roi-results"></div>
+          <div class="interventions-box">
+            <h3>Matched HHS Clearinghouse Programs (Vector Search)</h3>
+            <div id="sim-interventions"></div>
+          </div>
+          <div class="export-row">
+            <button class="btn-secondary" id="export-memo-md-btn">Download FFPSA Claiming Memo (.md)</button>
+            <button class="btn-secondary" id="export-memo-print-btn">Print / Save Memo as PDF</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>FFPSA Clearinghouse &amp; Policy Vector Search</h2>
+          </div>
+          <div class="search-row">
+            <input type="text" id="policy-query" placeholder="e.g., 1996 AFDC lookback, Wyatt B., Kinship Navigator, HUD FYI..." value="Wyatt B. congregate care prevention AFDC lookback" />
+            <button class="btn-primary" id="policy-search-btn">Search</button>
+          </div>
+          <div id="policy-results" class="policy-list"></div>
+        </div>
+      </div>
+
+      <!-- MODE 2 -->
+      <div class="tab-pane" id="tab-mode2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Live Fund-Braiding Navigator</h2>
+              <p class="sub">Turn already-allocated federal &amp; state funding streams into an immediate, cited package</p>
+            </div>
+            <span class="badge">Zero PII PoC</span>
+          </div>
+
+          <div class="persona-toggle">
+            <button class="persona-btn active" data-persona="kinship_caregiver">
+              <strong>Kinship Caregiver</strong>
+              <span>Grandparent / relative keeping siblings out of foster/group care</span>
+            </button>
+            <button class="persona-btn" data-persona="aging_out_youth">
+              <strong>Aging-Out Youth (16–26)</strong>
+              <span>Crossing the 18+ housing, Medicaid &amp; education cliff</span>
+            </button>
+          </div>
+
+          <div class="braid-form">
+            <label>
+              State
+              <select id="braid-state"></select>
+            </label>
+            <label>
+              County (GIS Provider Matching)
+              <select id="braid-county"></select>
+            </label>
+            <label>
+              Child / Youth Ages (comma-separated)
+              <input type="text" id="braid-ages" value="7, 11" />
+            </label>
+            <div class="checkbox-row">
+              <label class="inline-check"><input type="checkbox" id="braid-housing" checked /> Housing stabilization / FYI voucher</label>
+              <label class="inline-check"><input type="checkbox" id="braid-college" checked /> College / trade training (ETV + Pell)</label>
+            </div>
+            <button class="btn-primary full-width" id="braid-run-btn">Unlock Braided Funding Package</button>
+          </div>
+
+          <div id="braid-output" class="braid-output"></div>
+          <div class="export-row">
+            <button class="btn-secondary" id="export-packet-md-btn">Download Handoff Packet (.md)</button>
+            <button class="btn-secondary" id="export-packet-print-btn">Print / Save Packet as PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADK V2 SWARM CHAT -->
+      <div class="tab-pane" id="tab-chat">
+        <div class="card chat-card">
+          <div class="card-header">
+            <div>
+              <h2>CareLedger ADK v2 Multi-Agent Swarm</h2>
+              <p class="sub">Orchestrator &rarr; Funding Auditor &middot; Policy Architect &middot; Reallocation Brief &middot; Fund-Braiding</p>
+            </div>
+            <span class="badge" id="chat-engine-badge">Ready</span>
+          </div>
+
+          <div class="prompt-chips">
+            <button class="chip" data-prompt="Audit Oregon foster care spending vs outcomes under Wyatt B. v. Kotek and identify top county hotspots.">Audit Oregon (Wyatt B.)</button>
+            <button class="chip" data-prompt="Compare OR, WA, CA, TX, and WV on Dollar-to-Stability Gap and unclaimed FFPSA federal match.">Compare OR · WA · CA · TX · WV</button>
+            <button class="chip" data-prompt="Simulate diverting 25% of Texas congregate care into FFPSA prevention and draft an executive claiming brief.">Texas 25% FFPSA ROI Brief</button>
+            <button class="chip" data-prompt="Braid all available funding streams for an 18-year-old aging out in Multnomah County, Oregon facing homelessness.">Braid Funds: 18yo Aging Out (OR)</button>
+            <button class="chip" data-prompt="Explain how the 1996 AFDC lookback traps Title IV-E funds and how FFPSA delinking unlocks 50% federal match.">1996 AFDC Lookback &amp; FFPSA</button>
+          </div>
+
+          <div id="chat-messages" class="chat-messages">
+            <div class="msg msg-bot">
+              <strong>CareLedger Orchestrator</strong>
+              <p>Ask me to audit any of the 50 states + DC, pinpoint county-level CDC SVI &amp; SAMHSA behavioral-health hotspots, model FFPSA Title IV-E budget reallocations, or braid stacked funding packages for kinship families and aging-out youth.</p>
+            </div>
+          </div>
+
+          <form id="chat-form" class="chat-input-row">
+            <input type="text" id="chat-input" placeholder="Ask CareLedger ADK v2 swarm..." autocomplete="off" />
+            <button type="submit" class="btn-primary">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111d33"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="640" rx="16" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <rect x="28" y="22" width="44" height="44" rx="10" fill="url(#accentGrad)"/>
+  <text x="50" y="51" text-anchor="middle" fill="#06101f" font-size="18" font-weight="800">CL</text>
+  <text x="86" y="42" fill="#e6eefb" font-size="22" font-weight="800">CareLedger — System Architecture</text>
+  <text x="86" y="62" fill="#93a7c6" font-size="13">Follow the Funds. Fix Foster Care. · Google Cloud Agents for Impact (Public Health / Child Welfare)</text>
+  <rect x="850" y="28" width="242" height="32" rx="16" fill="#18253d" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="971" y="49" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">ADK v2 · Gemini · BigQuery GIS</text>
+
+  <!-- Column 1: Open Public Datasets -->
+  <rect x="28" y="96" width="246" height="516" rx="12" fill="#121c2e" stroke="#243452"/>
+  <text x="46" y="124" fill="#38bdf8" font-size="13" font-weight="700">1. OPEN PUBLIC DATASETS</text>
+
+  <rect x="44" y="142" width="214" height="94" rx="10" fill="#18253d" stroke="#10b981" stroke-opacity="0.6"/>
+  <text x="58" y="165" fill="#10b981" font-size="13" font-weight="700">USAspending.gov API v2</text>
+  <text x="58" y="185" fill="#e6eefb" font-size="11.5">Live FY2025 Federal Obligations:</text>
+  <text x="58" y="203" fill="#93a7c6" font-size="11">93.658 Title IV-E · 93.645/556 IV-B</text>
+  <text x="58" y="220" fill="#93a7c6" font-size="11">93.674/599 Chafee/ETV · 93.090 KinGAP</text>
+
+  <rect x="44" y="252" width="214" height="90" rx="10" fill="#18253d" stroke="#243452"/>
+  <text x="58" y="275" fill="#e6eefb" font-size="13" font-weight="700">HHS ACF AFCARS Outcomes</text>
+  <text x="58" y="295" fill="#93a7c6" font-size="11">50 States + DC (354k+ kids)</text>
+  <text x="58" y="312" fill="#93a7c6" font-size="11">Congregate %, Kinship %, Moves/1k</text>
+  <text x="58" y="329" fill="#93a7c6" font-size="11">Court Oversight (Wyatt B., M.D.)</text>
+
+  <rect x="44" y="358" width="214" height="90" rx="10" fill="#18253d" stroke="#243452"/>
+  <text x="58" y="381" fill="#e6eefb" font-size="13" font-weight="700">CDC SVI &amp; SAMHSA GIS</text>
+  <text x="58" y="401" fill="#93a7c6" font-size="11">28 PNW &amp; National Hotspot Counties</text>
+  <text x="58" y="418" fill="#93a7c6" font-size="11">Behavioral Health Clinics / 100k</text>
+  <text x="58" y="435" fill="#93a7c6" font-size="11">HUD FYI, Kinship &amp; ILP Hub Coords</text>
+
+  <rect x="44" y="464" width="214" height="128" rx="10" fill="#18253d" stroke="#f59e0b" stroke-opacity="0.5"/>
+  <text x="58" y="487" fill="#f59e0b" font-size="13" font-weight="700">HHS FFPSA Clearinghouse</text>
+  <text x="58" y="507" fill="#93a7c6" font-size="11">Well-Supported Interventions:</text>
+  <text x="58" y="524" fill="#93a7c6" font-size="11">Homebuilders · MST · FFT · TF-CBT</text>
+  <text x="58" y="541" fill="#93a7c6" font-size="11">AFDC 1996 Lookback Delinking</text>
+  <text x="58" y="558" fill="#93a7c6" font-size="11">TANF Child-Only · Medicaid-to-26</text>
+  <text x="58" y="575" fill="#93a7c6" font-size="11">HUD FYI · Wyatt B. Benchmarks</text>
+
+  <!-- Arrows Col 1 -> Col 2 -->
+  <line x1="274" y1="260" x2="312" y2="260" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="274" y1="490" x2="312" y2="490" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Column 2: Google BigQuery Layer -->
+  <rect x="314" y="96" width="242" height="516" rx="12" fill="#121c2e" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="332" y="124" fill="#38bdf8" font-size="13" font-weight="700">2. BIGQUERY GIS &amp; VECTOR</text>
+
+  <rect x="330" y="142" width="210" height="145" rx="10" fill="#18253d" stroke="#38bdf8" stroke-opacity="0.4"/>
+  <text x="344" y="166" fill="#e6eefb" font-size="13" font-weight="700">Analytical &amp; GIS Tables</text>
+  <text x="344" y="188" fill="#7dd3fc" font-size="11">• state_child_welfare_audit</text>
+  <text x="344" y="206" fill="#7dd3fc" font-size="11">• county_gis_hotspots</text>
+  <text x="344" y="224" fill="#7dd3fc" font-size="11">• care_providers_gis</text>
+  <text x="344" y="246" fill="#93a7c6" font-size="11">GEOGRAPHY ST_GEOGPOINT</text>
+  <text x="344" y="264" fill="#93a7c6" font-size="11">ST_DISTANCE &amp; ST_DWITHIN</text>
+
+  <rect x="330" y="304" width="210" height="118" rx="10" fill="#18253d" stroke="#10b981" stroke-opacity="0.45"/>
+  <text x="344" y="328" fill="#10b981" font-size="13" font-weight="700">Dollar-to-Stability Gap</text>
+  <text x="344" y="348" fill="#93a7c6" font-size="11">0–100 Composite Index joining:</text>
+  <text x="344" y="366" fill="#93a7c6" font-size="11">Spend/Child + Congregate %</text>
+  <text x="344" y="384" fill="#93a7c6" font-size="11">+ Placement Churn + Kinship Gap</text>
+  <text x="344" y="402" fill="#93a7c6" font-size="11">+ Unclaimed FFPSA Headroom</text>
+
+  <rect x="330" y="438" width="210" height="154" rx="10" fill="#18253d" stroke="#f59e0b" stroke-opacity="0.45"/>
+  <text x="344" y="462" fill="#f59e0b" font-size="13" font-weight="700">BigQuery Vector Search</text>
+  <text x="344" y="484" fill="#7dd3fc" font-size="11">• ffpsa_clearinghouse_and_policies</text>
+  <text x="344" y="504" fill="#93a7c6" font-size="11">ML.GENERATE_EMBEDDING</text>
+  <text x="344" y="522" fill="#93a7c6" font-size="11">(text-embedding-004)</text>
+  <text x="344" y="542" fill="#93a7c6" font-size="11">VECTOR_SEARCH (COSINE)</text>
+  <text x="344" y="564" fill="#6ee7b7" font-size="10.5">+ Automatic SQLite Local Mirror</text>
+  <text x="344" y="580" fill="#6ee7b7" font-size="10.5">for instant offline/dev parity</text>
+
+  <!-- Arrows Col 2 -> Col 3 -->
+  <line x1="556" y1="350" x2="594" y2="350" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Column 3: ADK v2 Multi-Agent Swarm -->
+  <rect x="596" y="96" width="254" height="516" rx="12" fill="#121c2e" stroke="#10b981" stroke-opacity="0.5"/>
+  <text x="614" y="124" fill="#10b981" font-size="13" font-weight="700">3. GOOGLE ADK v2 SWARM</text>
+
+  <rect x="612" y="142" width="222" height="72" rx="10" fill="url(#accentGrad)"/>
+  <text x="723" y="168" text-anchor="middle" fill="#06101f" font-size="13.5" font-weight="800">careledger_orchestrator</text>
+  <text x="723" y="187" text-anchor="middle" fill="#06101f" font-size="11" font-weight="600">LlmAgent · Gemini 3.5 Flash Lite</text>
+  <text x="723" y="203" text-anchor="middle" fill="#06101f" font-size="10.5">Routes &amp; Synthesizes 4 Specialists</text>
+
+  <rect x="612" y="232" width="222" height="80" rx="10" fill="#18253d" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="626" y="254" fill="#38bdf8" font-size="12.5" font-weight="700">funding_auditor_agent</text>
+  <text x="626" y="273" fill="#93a7c6" font-size="11">50-State Ledger, GIS Hotspots,</text>
+  <text x="626" y="289" fill="#93a7c6" font-size="11">Native BigQueryToolset (read-only)</text>
+  <text x="626" y="305" fill="#6ee7b7" font-size="10.5">Tools: audit · compare · counties</text>
+
+  <rect x="612" y="326" width="222" height="80" rx="10" fill="#18253d" stroke="#f59e0b" stroke-opacity="0.5"/>
+  <text x="626" y="348" fill="#f59e0b" font-size="12.5" font-weight="700">policy_architect_agent</text>
+  <text x="626" y="367" fill="#93a7c6" font-size="11">FFPSA Clearinghouse RAG,</text>
+  <text x="626" y="383" fill="#93a7c6" font-size="11">AFDC Lookback, Wyatt B. Citations</text>
+  <text x="626" y="399" fill="#6ee7b7" font-size="10.5">Tool: search_ffpsa_clearinghouse</text>
+
+  <rect x="612" y="420" width="222" height="80" rx="10" fill="#18253d" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="626" y="442" fill="#38bdf8" font-size="12.5" font-weight="700">reallocation_brief_agent</text>
+  <text x="626" y="461" fill="#93a7c6" font-size="11">Mode 1 Congregate Diversion ROI,</text>
+  <text x="626" y="477" fill="#93a7c6" font-size="11">50% IV-E Match &amp; Claiming Memos</text>
+  <text x="626" y="493" fill="#6ee7b7" font-size="10.5">Tool: simulate_budget_reallocation</text>
+
+  <rect x="612" y="514" width="222" height="80" rx="10" fill="#18253d" stroke="#10b981" stroke-opacity="0.5"/>
+  <text x="626" y="536" fill="#10b981" font-size="12.5" font-weight="700">fund_braiding_agent</text>
+  <text x="626" y="555" fill="#93a7c6" font-size="11">Mode 2 Kinship &amp; Aging-Out 18+</text>
+  <text x="626" y="571" fill="#93a7c6" font-size="11">Stacked CFDA Streams + GIS Hubs</text>
+  <text x="626" y="587" fill="#6ee7b7" font-size="10.5">Tool: braid_funding_package</text>
+
+  <!-- Arrows Col 3 -> Col 4 -->
+  <line x1="850" y1="265" x2="886" y2="265" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="850" y1="490" x2="886" y2="490" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Column 4: Delivery & Impact -->
+  <rect x="888" y="96" width="204" height="516" rx="12" fill="#121c2e" stroke="#243452"/>
+  <text x="904" y="124" fill="#38bdf8" font-size="13" font-weight="700">4. CLOUD DEPLOY &amp; UX</text>
+
+  <rect x="902" y="142" width="176" height="145" rx="10" fill="#18253d" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="914" y="165" fill="#e6eefb" font-size="12.5" font-weight="700">Cloud Run Web App</text>
+  <text x="914" y="185" fill="#93a7c6" font-size="11">• FastAPI + Leaflet GIS</text>
+  <text x="914" y="203" fill="#93a7c6" font-size="11">• 50-State + PNW Map</text>
+  <text x="914" y="221" fill="#93a7c6" font-size="11">• Live FFPSA ROI Slider</text>
+  <text x="914" y="239" fill="#93a7c6" font-size="11">• BigQuery SQL Drawer</text>
+  <text x="914" y="257" fill="#6ee7b7" font-size="11">• Live ADK v2 Chat</text>
+
+  <rect x="902" y="302" width="176" height="135" rx="10" fill="#18253d" stroke="#10b981" stroke-opacity="0.45"/>
+  <text x="914" y="325" fill="#10b981" font-size="12.5" font-weight="700">Actionable Outputs</text>
+  <text x="914" y="346" fill="#93a7c6" font-size="11">Mode 1 Export:</text>
+  <text x="914" y="363" fill="#e6eefb" font-size="11">FFPSA Claiming Memo</text>
+  <text x="914" y="387" fill="#93a7c6" font-size="11">Mode 2 Export:</text>
+  <text x="914" y="404" fill="#e6eefb" font-size="11">Family / Youth Handoff</text>
+  <text x="914" y="421" fill="#e6eefb" font-size="11">Packet (.md / PDF)</text>
+
+  <rect x="902" y="452" width="176" height="140" rx="10" fill="#18253d" stroke="#f59e0b" stroke-opacity="0.45"/>
+  <text x="914" y="475" fill="#f59e0b" font-size="12.5" font-weight="700">Agent Engine &amp; Ethics</text>
+  <text x="914" y="496" fill="#93a7c6" font-size="11">• Vertex AI Agent Engine</text>
+  <text x="914" y="514" fill="#93a7c6" font-size="11">• adk web Inspector</text>
+  <text x="914" y="534" fill="#6ee7b7" font-size="11">✓ Zero PII / Public Data</text>
+  <text x="914" y="552" fill="#6ee7b7" font-size="11">✓ No Biased Removal</text>
+  <text x="914" y="568" fill="#6ee7b7" font-size="11">  Risk Scoring</text>
+</svg>
