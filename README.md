@@ -83,4 +83,4 @@ uv run adk web .
    GOOGLE_CLOUD_PROJECT=<your-gcp-project> VERTEX_STAGING_BUCKET=gs://<bucket> uv run python scripts/deploy_agent_engine.py
    ```
 
-See [docs/SUBMISSION_KIT.md](docs/SUBMISSION_KIT.md) for the ready-to-use hackathon pitch, 2.5-minute demo video script, and GitHub publish checklist.
+See [docs/WHAT_WHY_HOW_USAGE.md](docs/WHAT_WHY_HOW_USAGE.md) for the full **What, Why, How & Usage Guide** (dashboard walkthrough, `curl` API examples, local dev, and GCP deploy), and [docs/SUBMISSION_KIT.md](docs/SUBMISSION_KIT.md) for the hackathon pitch & 2.5-minute demo video script.
