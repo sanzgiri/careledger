@@ -2,6 +2,7 @@
 
 > **Google Cloud Agents for Impact Digital Hackathon (Phase III: Jan–Mar 2027)**  
 > **Live Cloud Run Demo:** https://careledger-102253373633.us-central1.run.app  
+> **Vertex AI Agent Engine:** `projects/102253373633/locations/us-central1/reasoningEngines/5698330886257246208`  
 > **Pillar:** Public Health (Child & Adolescent Health Equity / Trauma Prevention)  
 > **Stack:** Google ADK v2 (`google-adk 2.17`) · Gemini (`gemini-3.5-flash-lite`) · BigQuery GIS (`ST_DISTANCE`) & `VECTOR_SEARCH` (`gemini-embedding-001`) · Cloud Run · Vertex AI Agent Engine
 

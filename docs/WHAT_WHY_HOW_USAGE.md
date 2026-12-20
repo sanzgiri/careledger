@@ -8,6 +8,7 @@
 ## Quick Links
 
 - **Live Web App (Google Cloud Run):** https://careledger-102253373633.us-central1.run.app
+- **Vertex AI Agent Engine Playground:** https://console.cloud.google.com/vertex-ai/agents/agent-engines/locations/us-central1/agent-engines/5698330886257246208/playground?project=102253373633
 - **Interactive API Docs (Swagger UI):** https://careledger-102253373633.us-central1.run.app/docs
 - **Live Health & BigQuery Status:** https://careledger-102253373633.us-central1.run.app/api/health
 - **Public GitHub Repository:** https://github.com/sanzgiri/careledger

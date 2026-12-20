@@ -4,6 +4,7 @@
 > **Official Pillar:** Public Health (Child & Adolescent Health Equity / Trauma Prevention)  
 > **Project Name:** **CareLedger** — *Follow the Funds. Fix Foster Care.*  
 > **Live Cloud Run URL:** https://careledger-102253373633.us-central1.run.app  
+> **Vertex AI Agent Engine:** `projects/102253373633/locations/us-central1/reasoningEngines/5698330886257246208`  
 > **Public GitHub Repo:** https://github.com/sanzgiri/careledger
 
 ---
