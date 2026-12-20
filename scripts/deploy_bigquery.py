@@ -85,7 +85,7 @@ def main() -> None:
             f"""
             CREATE MODEL IF NOT EXISTS `{dataset_id}.text_embedding_model`
             REMOTE WITH CONNECTION `{project}.{args.bq_connection}`
-            OPTIONS (ENDPOINT = 'text-embedding-004')
+            OPTIONS (ENDPOINT = 'gemini-embedding-001')
             """,
             f"""
             CREATE OR REPLACE TABLE `{dataset_id}.ffpsa_clearinghouse_and_policies` AS

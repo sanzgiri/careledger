@@ -1,9 +1,20 @@
-"""Deploy CareLedger's ADK v2 root_agent to Google Cloud Vertex AI Agent Engine."""
+"""Deploy CareLedger's ADK v2 swarm to Google Cloud Vertex AI Agent Engine.
+
+Prerequisites (one-time):
+    gcloud auth application-default login
+    uv pip install "google-cloud-agentplatform[agent-engines]"
+
+Usage:
+    GOOGLE_CLOUD_PROJECT=harvestbridge-food-equity uv run python scripts/deploy_agent_engine.py
+"""
 
 from __future__ import annotations
 
 import logging
 import os
+import subprocess
+import sys
+from pathlib import Path
 
 from dotenv import load_dotenv
 
@@ -12,38 +23,36 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
 
 def main() -> None:
-    project = os.environ.get("GOOGLE_CLOUD_PROJECT")
-    location = os.environ.get("GOOGLE_CLOUD_LOCATION", "us-central1")
-    staging_bucket = os.environ.get("VERTEX_STAGING_BUCKET")
-    if not project or not staging_bucket:
-        raise SystemExit(
-            "Set GOOGLE_CLOUD_PROJECT and VERTEX_STAGING_BUCKET (gs://...) in .env to deploy to Vertex AI Agent Engine."
-        )
+    project = os.environ.get("GOOGLE_CLOUD_PROJECT") or os.environ.get("BIGQUERY_PROJECT") or "harvestbridge-food-equity"
+    region = os.environ.get("GOOGLE_CLOUD_LOCATION", "us-central1")
+    display_name = os.environ.get("AGENT_ENGINE_NAME", "careledger-foster-care-swarm")
 
-    import vertexai
-    from vertexai import agent_engines
+    logger.info("Building careledger wheel...")
+    subprocess.run(["uv", "build", "--wheel"], cwd=str(PROJECT_ROOT), check=True)
+    wheels = sorted((PROJECT_ROOT / "dist").glob("careledger-*.whl"))
+    if not wheels:
+        raise SystemExit("Failed to build careledger wheel in dist/.")
+    wheel_path = wheels[-1]
 
-    from careledger_agent.agent import root_agent
-
-    vertexai.init(project=project, location=location, staging_bucket=staging_bucket)
-    logger.info("Deploying CareLedger ADK v2 swarm to Vertex AI Agent Engine (%s / %s)...", project, location)
-
-    remote_app = agent_engines.create(
-        agent_engine=root_agent,
-        display_name="careledger-foster-care-swarm",
-        description="CareLedger ADK v2 multi-agent swarm for Child Welfare Funding Audits & Fund Braiding.",
-        requirements=[
-            "google-adk>=2.0.0",
-            "google-genai>=1.0.0",
-            "google-cloud-bigquery>=3.25.0",
-            "pydantic-settings>=2.6.0",
-            "httpx>=0.27.0",
-            "python-dotenv>=1.0.1",
-        ],
-    )
-    logger.info("Deployed Vertex AI Agent Engine resource: %s", remote_app.resource_name)
+    adk_bin = Path(sys.executable).parent / "adk"
+    cmd = [
+        str(adk_bin),
+        "deploy",
+        "agent_engine",
+        f"--project={project}",
+        f"--region={region}",
+        f"--display_name={display_name}",
+        "--python_version=3.12",
+        f"--extra_packages={wheel_path}",
+        "--update_if_exists",
+        str(PROJECT_ROOT / "careledger_agent"),
+    ]
+    logger.info("Deploying CareLedger ADK v2 swarm to Vertex AI Agent Engine (%s / %s)...", project, region)
+    subprocess.run(cmd, cwd=str(PROJECT_ROOT), check=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,12 @@
+{
+  "display_name": "careledger-foster-care-swarm",
+  "description": "CareLedger ADK v2 multi-agent swarm (Follow the Funds. Fix Foster Care.) backed by BigQuery GIS & Vector Search.",
+  "python_version": "3.12",
+  "env_vars": {
+    "DATA_BACKEND": "bigquery",
+    "BIGQUERY_PROJECT": "harvestbridge-food-equity",
+    "BIGQUERY_DATASET": "careledger",
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "GOOGLE_GENAI_USE_VERTEXAI": "TRUE"
+  }
+}

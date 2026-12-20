@@ -52,7 +52,7 @@ CareLedger **explicitly avoids predictive "child removal risk scoring"** of fami
 | Layer | Technology & Datasets | What It Does |
 | :--- | :--- | :--- |
 | **1. Open Public Data** | `USAspending.gov` API v2 (live FY2025 Assistance Listings `93.658`, `93.645`, `93.556`, `93.674`, `93.599`, `93.090`), HHS `AFCARS`, `CDC/ATSDR SVI`, `SAMHSA` clinics, HHS `FFPSA Clearinghouse` | Provides 100% public fiscal, outcome, spatial vulnerability, and statutory policy data across 51 US jurisdictions + 28 spotlight counties + 22 spatial care hubs. |
-| **2. BigQuery GIS & Vector Search** | `harvestbridge-food-equity.careledger` (`GEOGRAPHY` `ST_GEOGPOINT`, `ST_DISTANCE`, `ST_DWITHIN`, `v_county_provider_proximity`, `VECTOR_SEARCH` via `ML.GENERATE_EMBEDDING`) + automatic local SQLite mirror | Computes Dollar-to-Stability Gap scores, performs spatial county-to-provider proximity joins, and retrieves Clearinghouse-rated interventions & statutory citations. |
+| **2. BigQuery GIS & Vector Search** | `harvestbridge-food-equity.careledger` (`GEOGRAPHY` `ST_GEOGPOINT`, `ST_DISTANCE`, `ST_DWITHIN`, `v_county_provider_proximity`, live `VECTOR_SEARCH` via `ML.GENERATE_EMBEDDING` + `gemini-embedding-001` on `us.vertex_ai_conn`) + automatic local SQLite mirror | Computes Dollar-to-Stability Gap scores, performs spatial county-to-provider proximity joins, and retrieves Clearinghouse-rated interventions & statutory citations via cosine vector search. |
 | **3. Google ADK v2 Multi-Agent Swarm** | `google-adk 2.17.1` + `gemini-3.5-flash-lite` (`careledger_orchestrator` $\rightarrow$ `funding_auditor_agent` [+ native `BigQueryToolset`], `policy_architect_agent`, `reallocation_brief_agent`, `fund_braiding_agent`) | Routes natural-language questions to specialized agents grounded in deterministic BigQuery/GIS/policy tools — zero hallucinated dollar figures. |
 | **4. Web App & Cloud Deployment** | FastAPI + Leaflet dark-mode OpenStreetMap UI, deployed on **Google Cloud Run** (`us-central1`) with optional **Vertex AI Agent Engine** deployment (`scripts/deploy_agent_engine.py`) | Serves both an interactive visual map/simulator and live multi-agent chat + downloadable Markdown/PDF memos & handoff packets. |
 
@@ -159,6 +159,6 @@ bash scripts/deploy_cloud_run.sh
 BIGQUERY_PROJECT=<your-gcp-project> uv run python scripts/deploy_bigquery.py --with-embeddings
 
 # 3. (Optional) Deploy root_agent to Vertex AI Agent Engine
-GOOGLE_CLOUD_PROJECT=<your-gcp-project> VERTEX_STAGING_BUCKET=gs://<your-bucket> \
-  uv run python scripts/deploy_agent_engine.py
+gcloud auth application-default login
+GOOGLE_CLOUD_PROJECT=harvestbridge-food-equity uv run python scripts/deploy_agent_engine.py
 ```

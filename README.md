@@ -3,7 +3,13 @@
 > **Google Cloud Agents for Impact Digital Hackathon (Phase III: Jan–Mar 2027)**  
 > **Live Cloud Run Demo:** https://careledger-102253373633.us-central1.run.app  
 > **Pillar:** Public Health (Child & Adolescent Health Equity / Trauma Prevention)  
-> **Stack:** Google ADK v2 (`google-adk 2.17`) · Gemini (`gemini-3.5-flash-lite`) · BigQuery (GIS & Vector Search) · Cloud Run · Vertex AI Agent Engine
+> **Stack:** Google ADK v2 (`google-adk 2.17`) · Gemini (`gemini-3.5-flash-lite`) · BigQuery GIS (`ST_DISTANCE`) & `VECTOR_SEARCH` (`gemini-embedding-001`) · Cloud Run · Vertex AI Agent Engine
+
+### Live Cloud Run Dashboard (`Backend: BigQuery GIS` + `ADK v2 Live`)
+
+![CareLedger Live Cloud Run Dashboard](docs/screenshots/dashboard_cloud_run.png)
+
+### System Architecture
 
 ![CareLedger System Architecture](docs/architecture.svg)
 
@@ -80,7 +86,8 @@ uv run adk web .
    ```
 3. **Deploy ADK Root Agent to Vertex AI Agent Engine:**
    ```bash
-   GOOGLE_CLOUD_PROJECT=<your-gcp-project> VERTEX_STAGING_BUCKET=gs://<bucket> uv run python scripts/deploy_agent_engine.py
+   gcloud auth application-default login
+   GOOGLE_CLOUD_PROJECT=<your-gcp-project> uv run python scripts/deploy_agent_engine.py
    ```
 
 See [docs/WHAT_WHY_HOW_USAGE.md](docs/WHAT_WHY_HOW_USAGE.md) for the full **What, Why, How & Usage Guide** (dashboard walkthrough, `curl` API examples, local dev, and GCP deploy), and [docs/SUBMISSION_KIT.md](docs/SUBMISSION_KIT.md) for the hackathon pitch & 2.5-minute demo video script.
